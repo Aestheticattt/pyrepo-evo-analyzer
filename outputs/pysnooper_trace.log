@@ -1,0 +1,87 @@
+[TRACE] Source path:... C:\Users\Lenovo\.gemini\antigravity\scratch\pyrepo-evo-analyzer\src\pyrepo_evo\tracer.py
+[TRACE] Starting var:.. sha = 'aa845aeab828a3975b3e4c2e6c4f1c9e9094e2af'
+[TRACE] Starting var:.. raw_commit = 'tree 4fd22e1d1eada7f7cf7b2acc76b635b297a8ae84\n...ned-off-by: dependabot[bot] <support@github.com>'
+[TRACE] Starting var:.. code_str = "def classify_risk(cc, smells):\n    if cc > 15 ... 8:\n        return 'MEDIUM'\n    return 'LOW'\n"
+[TRACE] 17:38:48.550697 call        28     def _traced_pipeline(sha: str, raw_commit: str, code_str: str) -> Dict[str, object]:
+[TRACE] 17:38:48.555587 line        29         commit_obj = parse_cat_file_commit(sha, raw_commit)
+[TRACE] New var:....... commit_obj = CommitObject(sha='aa845aeab828a3975b3e4c2e6c4f1c...[bot] <support@github.com>', category='Refactor')
+[TRACE] 17:38:48.556459 line        30         tree = ast.parse(code_str)
+[TRACE] New var:....... tree = Module(body=[FunctionDef(name='classify_risk', a..._comment=None, type_params=[])], type_ignores=[])
+[TRACE] 17:38:48.557654 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] 17:38:48.558856 line        31         fn_nodes = [
+[TRACE] 17:38:48.559416 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] New var:....... n = Module(body=[FunctionDef(name='classify_risk', a..._comment=None, type_params=[])], type_ignores=[])
+[TRACE] 17:38:48.560054 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = FunctionDef(name='classify_risk', args=arguments... returns=None, type_comment=None, type_params=[])
+[TRACE] 17:38:48.561086 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = arguments(posonlyargs=[], args=[arg(arg='cc', an...args=[], kw_defaults=[], kwarg=None, defaults=[])
+[TRACE] 17:38:48.562030 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = If(test=BoolOp(op=Or(), values=[Compare(left=Nam... body=[Return(value=Constant(...))], orelse=[])])
+[TRACE] 17:38:48.563216 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Return(value=Constant(value='LOW', kind=None))
+[TRACE] 17:38:48.564181 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = arg(arg='cc', annotation=None, type_comment=None)
+[TRACE] 17:38:48.565134 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = arg(arg='smells', annotation=None, type_comment=None)
+[TRACE] 17:38:48.566503 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = BoolOp(op=Or(), values=[Compare(left=Name(id='cc...)], comparators=[Constant(value=0, kind=None)])])
+[TRACE] 17:38:48.567530 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Return(value=Constant(value='HIGH', kind=None))
+[TRACE] 17:38:48.568503 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = If(test=Compare(left=Name(id='cc', ctx=Load(...)...Constant(value='MEDIUM', kind=None))], orelse=[])
+[TRACE] 17:38:48.569541 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value='LOW', kind=None)
+[TRACE] 17:38:48.570506 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Or()
+[TRACE] 17:38:48.571654 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Compare(left=Name(id='cc', ctx=Load()), ops=[Gt()], comparators=[Constant(value=15, kind=None)])
+[TRACE] 17:38:48.572611 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Compare(left=Name(id='smells', ctx=Load()), ops=[Gt()], comparators=[Constant(value=0, kind=None)])
+[TRACE] 17:38:48.575620 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value='HIGH', kind=None)
+[TRACE] 17:38:48.576566 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Compare(left=Name(id='cc', ctx=Load()), ops=[Gt()], comparators=[Constant(value=8, kind=None)])
+[TRACE] 17:38:48.577503 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Return(value=Constant(value='MEDIUM', kind=None))
+[TRACE] 17:38:48.578485 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Name(id='cc', ctx=Load())
+[TRACE] 17:38:48.579437 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Gt()
+[TRACE] 17:38:48.581077 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value=15, kind=None)
+[TRACE] 17:38:48.582322 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Name(id='smells', ctx=Load())
+[TRACE] 17:38:48.583290 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Gt()
+[TRACE] 17:38:48.584288 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value=0, kind=None)
+[TRACE] 17:38:48.585290 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Name(id='cc', ctx=Load())
+[TRACE] 17:38:48.586379 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Gt()
+[TRACE] 17:38:48.588457 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value=8, kind=None)
+[TRACE] 17:38:48.589445 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Constant(value='MEDIUM', kind=None)
+[TRACE] 17:38:48.590424 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] Modified var:.. n = Load()
+[TRACE] 17:38:48.591362 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] 17:38:48.592342 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] 17:38:48.592878 line        32             n for n in ast.walk(tree) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+[TRACE] 17:38:48.593411 line        31         fn_nodes = [
+[TRACE] New var:....... fn_nodes = [FunctionDef(name='classify_risk', args=argument...returns=None, type_comment=None, type_params=[])]
+[TRACE] 17:38:48.593959 line        34         complexities = {fn.name: compute_cyclomatic_complexity(fn) for fn in fn_nodes}
+[TRACE] New var:....... fn = FunctionDef(name='classify_risk', args=arguments... returns=None, type_comment=None, type_params=[])
+[TRACE] 17:38:48.595222 line        34         complexities = {fn.name: compute_cyclomatic_complexity(fn) for fn in fn_nodes}
+[TRACE] New var:....... complexities = {'classify_risk': 4}
+[TRACE] 17:38:48.596429 line        35         max_cc = max(complexities.values()) if complexities else 0
+[TRACE] New var:....... max_cc = 4
+[TRACE] 17:38:48.597382 line        37             "sha": commit_obj.sha[:12],
+[TRACE] 17:38:48.598339 line        38             "author": commit_obj.author_name,
+[TRACE] 17:38:48.598838 line        39             "category": commit_obj.category,
+[TRACE] 17:38:48.599376 line        40             "functions_traced": len(complexities),
+[TRACE] 17:38:48.599959 line        41             "max_complexity": max_cc,
+[TRACE] 17:38:48.600502 line        36         return {
+[TRACE] 17:38:48.600993 return      36         return {
+[TRACE] Return value:.. {'sha': 'aa845aeab828', 'author': 'dependabot[bo...tor', 'functions_traced': 1, 'max_complexity': 4}
+[TRACE] Elapsed time: 00:00:00.051415

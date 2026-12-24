@@ -1,0 +1,1382 @@
+{
+  "repository": "requests",
+  "head_commit_sample": {
+    "sha": "aa845aeab828a3975b3e4c2e6c4f1c9e9094e2af",
+    "tree": "4fd22e1d1eada7f7cf7b2acc76b635b297a8ae84",
+    "parents": [
+      "76dfda3dbbe33933fa68700320ad889a3b97aa6a"
+    ],
+    "author": "dependabot[bot]",
+    "subject": "Bump https://github.com/astral-sh/ruff-pre-commit",
+    "category": "Refactor"
+  },
+  "history_summary": {
+    "total_commits": 6739,
+    "unique_authors": 804,
+    "merge_commits": 1679,
+    "merge_ratio": 0.2491,
+    "first_commit_date": "2011-02-13",
+    "last_commit_date": "2026-12-07",
+    "bus_factor_50": 2,
+    "top10_author_share": 0.732,
+    "commits_by_year": {
+      "1970": 1,
+      "2011": 1287,
+      "2012": 1223,
+      "2013": 777,
+      "2014": 469,
+      "2015": 456,
+      "2016": 572,
+      "2017": 700,
+      "2018": 350,
+      "2019": 326,
+      "2020": 93,
+      "2021": 71,
+      "2022": 50,
+      "2023": 109,
+      "2024": 82,
+      "2025": 53,
+      "2026": 120
+    },
+    "commits_by_category": {
+      "Other": 2345,
+      "Merge": 1695,
+      "BugFix": 742,
+      "Refactor": 619,
+      "Docs": 552,
+      "Test": 399,
+      "Feature": 387
+    },
+    "commits_by_weekday": {
+      "0": 1166,
+      "1": 958,
+      "2": 1147,
+      "3": 971,
+      "4": 852,
+      "5": 870,
+      "6": 775
+    },
+    "commits_by_hour_utc": {
+      "0": 244,
+      "1": 252,
+      "2": 308,
+      "3": 238,
+      "4": 230,
+      "5": 207,
+      "6": 238,
+      "7": 280,
+      "8": 261,
+      "9": 218,
+      "10": 223,
+      "11": 156,
+      "12": 168,
+      "13": 240,
+      "14": 364,
+      "15": 420,
+      "16": 410,
+      "17": 364,
+      "18": 368,
+      "19": 313,
+      "20": 374,
+      "21": 311,
+      "22": 296,
+      "23": 256
+    },
+    "top_authors": [
+      {
+        "author": "Kenneth Reitz",
+        "commits": 3245
+      },
+      {
+        "author": "Cory Benfield",
+        "commits": 656
+      },
+      {
+        "author": "Nate Prewitt",
+        "commits": 382
+      },
+      {
+        "author": "Ian Cordasco",
+        "commits": 329
+      },
+      {
+        "author": "Ian Stapleton Cordasco",
+        "commits": 105
+      },
+      {
+        "author": "dependabot[bot]",
+        "commits": 69
+      },
+      {
+        "author": "Shivaram Lingamneni",
+        "commits": 45
+      },
+      {
+        "author": "Braulio Valdivielso Martínez",
+        "commits": 43
+      },
+      {
+        "author": "David Pursehouse",
+        "commits": 31
+      },
+      {
+        "author": "Kevin Burke",
+        "commits": 28
+      },
+      {
+        "author": "daftshady",
+        "commits": 24
+      },
+      {
+        "author": "Jérémy Bethmont",
+        "commits": 23
+      },
+      {
+        "author": "Chase Sterling",
+        "commits": 21
+      },
+      {
+        "author": "Idan Gazit",
+        "commits": 20
+      },
+      {
+        "author": "Jon Dufresne",
+        "commits": 19
+      }
+    ],
+    "year_category_matrix": {
+      "1970": {
+        "Docs": 1
+      },
+      "2011": {
+        "Refactor": 97,
+        "Feature": 99,
+        "Other": 636,
+        "Docs": 93,
+        "Test": 60,
+        "Merge": 190,
+        "BugFix": 112
+      },
+      "2012": {
+        "Refactor": 75,
+        "Merge": 312,
+        "Docs": 62,
+        "Other": 506,
+        "Feature": 51,
+        "Test": 63,
+        "BugFix": 154
+      },
+      "2013": {
+        "BugFix": 112,
+        "Feature": 43,
+        "Other": 217,
+        "Merge": 269,
+        "Docs": 39,
+        "Test": 55,
+        "Refactor": 42
+      },
+      "2014": {
+        "Other": 141,
+        "Merge": 159,
+        "Docs": 22,
+        "Refactor": 51,
+        "Feature": 32,
+        "BugFix": 48,
+        "Test": 16
+      },
+      "2015": {
+        "BugFix": 61,
+        "Test": 29,
+        "Refactor": 36,
+        "Other": 128,
+        "Feature": 33,
+        "Merge": 149,
+        "Docs": 20
+      },
+      "2016": {
+        "Other": 170,
+        "BugFix": 52,
+        "Feature": 32,
+        "Merge": 167,
+        "Test": 54,
+        "Refactor": 47,
+        "Docs": 50
+      },
+      "2017": {
+        "Feature": 28,
+        "Other": 232,
+        "BugFix": 76,
+        "Refactor": 86,
+        "Merge": 161,
+        "Test": 59,
+        "Docs": 58
+      },
+      "2018": {
+        "Refactor": 31,
+        "Other": 154,
+        "Merge": 89,
+        "BugFix": 30,
+        "Feature": 13,
+        "Test": 13,
+        "Docs": 20
+      },
+      "2019": {
+        "Refactor": 27,
+        "Merge": 77,
+        "BugFix": 22,
+        "Other": 40,
+        "Test": 8,
+        "Docs": 142,
+        "Feature": 10
+      },
+      "2020": {
+        "Other": 30,
+        "Docs": 13,
+        "Merge": 18,
+        "Refactor": 15,
+        "BugFix": 12,
+        "Test": 2,
+        "Feature": 3
+      },
+      "2021": {
+        "Other": 20,
+        "Refactor": 10,
+        "Merge": 13,
+        "Feature": 6,
+        "BugFix": 13,
+        "Docs": 4,
+        "Test": 5
+      },
+      "2022": {
+        "BugFix": 11,
+        "Test": 2,
+        "Merge": 9,
+        "Docs": 2,
+        "Other": 14,
+        "Feature": 7,
+        "Refactor": 5
+      },
+      "2023": {
+        "Docs": 12,
+        "BugFix": 18,
+        "Other": 13,
+        "Refactor": 21,
+        "Merge": 26,
+        "Feature": 9,
+        "Test": 10
+      },
+      "2024": {
+        "BugFix": 5,
+        "Other": 15,
+        "Merge": 32,
+        "Refactor": 14,
+        "Feature": 9,
+        "Test": 5,
+        "Docs": 2
+      },
+      "2025": {
+        "Merge": 16,
+        "Refactor": 17,
+        "Other": 2,
+        "Test": 9,
+        "Feature": 4,
+        "Docs": 3,
+        "BugFix": 2
+      },
+      "2026": {
+        "Refactor": 45,
+        "BugFix": 14,
+        "Other": 27,
+        "Feature": 8,
+        "Docs": 9,
+        "Test": 9,
+        "Merge": 8
+      }
+    }
+  },
+  "release_evolution": [
+    {
+      "tag": "v0.10.0",
+      "date": "2012-01-21",
+      "core_py_files": 12,
+      "ast": {
+        "files_total": 12,
+        "files_parsed": 12,
+        "total_loc": 1561,
+        "total_classes": 16,
+        "total_functions": 83,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 6,
+        "avg_complexity": 3.7,
+        "max_complexity": 37,
+        "docstring_ratio": 0.6386,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/models.py",
+            "function": "send",
+            "complexity": 37,
+            "lines": 189
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_build_response",
+            "complexity": 14,
+            "lines": 113
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "request",
+            "complexity": 14,
+            "lines": 104
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 13,
+            "lines": 58
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "handle_401",
+            "complexity": 12,
+            "lines": 79
+          },
+          {
+            "file": "requests/models.py",
+            "function": "__init__",
+            "complexity": 11,
+            "lines": 105
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_params",
+            "complexity": 9,
+            "lines": 23
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "__init__",
+            "complexity": 9,
+            "lines": 35
+          },
+          {
+            "file": "requests/models.py",
+            "function": "raise_for_status",
+            "complexity": 8,
+            "lines": 14
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "header_expand",
+            "complexity": 8,
+            "lines": 44
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 12,
+        "total_lines": 2120,
+        "total_comments": 169,
+        "comment_density": 0.0797,
+        "decorator_count": 7,
+        "with_statement_count": 0,
+        "bare_except_count": 0,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v1.0.0",
+      "date": "2012-12-17",
+      "core_py_files": 14,
+      "ast": {
+        "files_total": 14,
+        "files_parsed": 14,
+        "total_loc": 2153,
+        "total_classes": 30,
+        "total_functions": 157,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 3,
+        "avg_complexity": 3.0,
+        "max_complexity": 15,
+        "docstring_ratio": 0.6115,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 15,
+            "lines": 49
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 13,
+            "lines": 73
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 13,
+            "lines": 38
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 13,
+            "lines": 36
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 13,
+            "lines": 69
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 12,
+            "lines": 35
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "request",
+            "complexity": 12,
+            "lines": 82
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_params",
+            "complexity": 11,
+            "lines": 25
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "guess_json_utf",
+            "complexity": 11,
+            "lines": 27
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "get_netrc_auth",
+            "complexity": 10,
+            "lines": 34
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 14,
+        "total_lines": 2849,
+        "total_comments": 235,
+        "comment_density": 0.0825,
+        "decorator_count": 10,
+        "with_statement_count": 0,
+        "bare_except_count": 0,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v2.0.0",
+      "date": "2013-09-24",
+      "core_py_files": 14,
+      "ast": {
+        "files_total": 14,
+        "files_parsed": 14,
+        "total_loc": 2639,
+        "total_classes": 32,
+        "total_functions": 182,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 8,
+        "avg_complexity": 3.02,
+        "max_complexity": 20,
+        "docstring_ratio": 0.6264,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 20,
+            "lines": 55
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 18,
+            "lines": 59
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 16,
+            "lines": 77
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 14,
+            "lines": 82
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 13,
+            "lines": 87
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 12,
+            "lines": 52
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_params",
+            "complexity": 11,
+            "lines": 25
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "request",
+            "complexity": 11,
+            "lines": 92
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "guess_json_utf",
+            "complexity": 11,
+            "lines": 27
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "get_netrc_auth",
+            "complexity": 10,
+            "lines": 34
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 14,
+        "total_lines": 3439,
+        "total_comments": 268,
+        "comment_density": 0.0779,
+        "decorator_count": 11,
+        "with_statement_count": 0,
+        "bare_except_count": 0,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v2.10.0",
+      "date": "2016-04-29",
+      "core_py_files": 14,
+      "ast": {
+        "files_total": 14,
+        "files_parsed": 14,
+        "total_loc": 3246,
+        "total_classes": 39,
+        "total_functions": 208,
+        "bare_except_count": 1,
+        "mutable_default_count": 0,
+        "long_function_count": 9,
+        "avg_complexity": 3.24,
+        "max_complexity": 22,
+        "docstring_ratio": 0.6394,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 22,
+            "lines": 76
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 21,
+            "lines": 128
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 19,
+            "lines": 86
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 19,
+            "lines": 59
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 13,
+            "lines": 54
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 13,
+            "lines": 46
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 12,
+            "lines": 46
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 12,
+            "lines": 95
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_params",
+            "complexity": 11,
+            "lines": 25
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "send",
+            "complexity": 11,
+            "lines": 71
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 14,
+        "total_lines": 4160,
+        "total_comments": 343,
+        "comment_density": 0.0825,
+        "decorator_count": 13,
+        "with_statement_count": 1,
+        "bare_except_count": 1,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v2.20.0",
+      "date": "2018-10-17",
+      "core_py_files": 18,
+      "ast": {
+        "files_total": 18,
+        "files_parsed": 18,
+        "total_loc": 3974,
+        "total_classes": 42,
+        "total_functions": 230,
+        "bare_except_count": 1,
+        "mutable_default_count": 0,
+        "long_function_count": 14,
+        "avg_complexity": 3.47,
+        "max_complexity": 24,
+        "docstring_ratio": 0.6696,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 24,
+            "lines": 140
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 24,
+            "lines": 85
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 101
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 62
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 18,
+            "lines": 59
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 16,
+            "lines": 68
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 16,
+            "lines": 112
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 14,
+            "lines": 51
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 14,
+            "lines": 54
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "super_len",
+            "complexity": 14,
+            "lines": 59
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 18,
+        "total_lines": 5025,
+        "total_comments": 442,
+        "comment_density": 0.088,
+        "decorator_count": 16,
+        "with_statement_count": 2,
+        "bare_except_count": 1,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v2.25.0",
+      "date": "2020-11-11",
+      "core_py_files": 18,
+      "ast": {
+        "files_total": 18,
+        "files_parsed": 18,
+        "total_loc": 4019,
+        "total_classes": 42,
+        "total_functions": 230,
+        "bare_except_count": 1,
+        "mutable_default_count": 0,
+        "long_function_count": 15,
+        "avg_complexity": 3.48,
+        "max_complexity": 24,
+        "docstring_ratio": 0.6696,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 24,
+            "lines": 140
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 24,
+            "lines": 85
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 101
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 62
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 18,
+            "lines": 59
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 16,
+            "lines": 68
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 15,
+            "lines": 109
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 14,
+            "lines": 51
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 14,
+            "lines": 54
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "super_len",
+            "complexity": 14,
+            "lines": 59
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 18,
+        "total_lines": 5076,
+        "total_comments": 454,
+        "comment_density": 0.0894,
+        "decorator_count": 16,
+        "with_statement_count": 2,
+        "bare_except_count": 1,
+        "fstring_count": 0
+      }
+    },
+    {
+      "tag": "v2.28.0",
+      "date": "2022-06-09",
+      "core_py_files": 18,
+      "ast": {
+        "files_total": 18,
+        "files_parsed": 18,
+        "total_loc": 4392,
+        "total_classes": 44,
+        "total_functions": 235,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 15,
+        "avg_complexity": 3.46,
+        "max_complexity": 24,
+        "docstring_ratio": 0.6681,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 24,
+            "lines": 149
+          },
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 109
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 67
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 18,
+            "lines": 58
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 17,
+            "lines": 73
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 17,
+            "lines": 77
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 15,
+            "lines": 58
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 15,
+            "lines": 123
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 14,
+            "lines": 56
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "super_len",
+            "complexity": 14,
+            "lines": 64
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 18,
+        "total_lines": 5470,
+        "total_comments": 452,
+        "comment_density": 0.0826,
+        "decorator_count": 17,
+        "with_statement_count": 4,
+        "bare_except_count": 0,
+        "fstring_count": 59
+      }
+    },
+    {
+      "tag": "v2.31.0",
+      "date": "2023-05-22",
+      "core_py_files": 18,
+      "ast": {
+        "files_total": 18,
+        "files_parsed": 18,
+        "total_loc": 4366,
+        "total_classes": 44,
+        "total_functions": 235,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 15,
+        "avg_complexity": 3.45,
+        "max_complexity": 23,
+        "docstring_ratio": 0.6681,
+        "type_hint_ratio": 0.0,
+        "top_complex_functions": [
+          {
+            "file": "requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 109
+          },
+          {
+            "file": "requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 67
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "send",
+            "complexity": 19,
+            "lines": 105
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 18,
+            "lines": 58
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_url",
+            "complexity": 17,
+            "lines": 73
+          },
+          {
+            "file": "requests/models.py",
+            "function": "prepare_body",
+            "complexity": 17,
+            "lines": 77
+          },
+          {
+            "file": "requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 15,
+            "lines": 123
+          },
+          {
+            "file": "requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 14,
+            "lines": 56
+          },
+          {
+            "file": "requests/models.py",
+            "function": "iter_content",
+            "complexity": 14,
+            "lines": 57
+          },
+          {
+            "file": "requests/utils.py",
+            "function": "super_len",
+            "complexity": 14,
+            "lines": 64
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 18,
+        "total_lines": 5435,
+        "total_comments": 450,
+        "comment_density": 0.0828,
+        "decorator_count": 17,
+        "with_statement_count": 4,
+        "bare_except_count": 0,
+        "fstring_count": 59
+      }
+    },
+    {
+      "tag": "v2.32.3",
+      "date": "2024-05-29",
+      "core_py_files": 18,
+      "ast": {
+        "files_total": 18,
+        "files_parsed": 18,
+        "total_loc": 4560,
+        "total_classes": 44,
+        "total_functions": 240,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 15,
+        "avg_complexity": 3.46,
+        "max_complexity": 23,
+        "docstring_ratio": 0.6708,
+        "type_hint_ratio": 0.0042,
+        "top_complex_functions": [
+          {
+            "file": "src/requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 109
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 67
+          },
+          {
+            "file": "src/requests/adapters.py",
+            "function": "send",
+            "complexity": 19,
+            "lines": 107
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 18,
+            "lines": 59
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "prepare_url",
+            "complexity": 17,
+            "lines": 73
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "prepare_body",
+            "complexity": 17,
+            "lines": 77
+          },
+          {
+            "file": "src/requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 15,
+            "lines": 122
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "super_len",
+            "complexity": 15,
+            "lines": 67
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "iter_content",
+            "complexity": 14,
+            "lines": 57
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "get_netrc_auth",
+            "complexity": 13,
+            "lines": 55
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 18,
+        "total_lines": 5642,
+        "total_comments": 468,
+        "comment_density": 0.0829,
+        "decorator_count": 17,
+        "with_statement_count": 4,
+        "bare_except_count": 0,
+        "fstring_count": 61
+      }
+    },
+    {
+      "tag": "v2.34.2",
+      "date": "2026-05-14",
+      "core_py_files": 19,
+      "ast": {
+        "files_total": 19,
+        "files_parsed": 19,
+        "total_loc": 5178,
+        "total_classes": 52,
+        "total_functions": 267,
+        "bare_except_count": 0,
+        "mutable_default_count": 0,
+        "long_function_count": 16,
+        "avg_complexity": 3.28,
+        "max_complexity": 23,
+        "docstring_ratio": 0.6105,
+        "type_hint_ratio": 0.9888,
+        "top_complex_functions": [
+          {
+            "file": "src/requests/auth.py",
+            "function": "build_digest_header",
+            "complexity": 23,
+            "lines": 110
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "_encode_files",
+            "complexity": 21,
+            "lines": 69
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "should_bypass_proxies",
+            "complexity": 20,
+            "lines": 61
+          },
+          {
+            "file": "src/requests/adapters.py",
+            "function": "send",
+            "complexity": 19,
+            "lines": 115
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "prepare_body",
+            "complexity": 19,
+            "lines": 77
+          },
+          {
+            "file": "src/requests/models.py",
+            "function": "prepare_url",
+            "complexity": 18,
+            "lines": 81
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "super_len",
+            "complexity": 16,
+            "lines": 69
+          },
+          {
+            "file": "src/requests/utils.py",
+            "function": "get_netrc_auth",
+            "complexity": 16,
+            "lines": 50
+          },
+          {
+            "file": "src/requests/sessions.py",
+            "function": "resolve_redirects",
+            "complexity": 15,
+            "lines": 122
+          },
+          {
+            "file": "src/requests/adapters.py",
+            "function": "cert_verify",
+            "complexity": 14,
+            "lines": 57
+          }
+        ]
+      },
+      "cst": {
+        "files_parsed": 19,
+        "total_lines": 6385,
+        "total_comments": 560,
+        "comment_density": 0.0877,
+        "decorator_count": 43,
+        "with_statement_count": 3,
+        "bare_except_count": 0,
+        "fstring_count": 67
+      }
+    }
+  ],
+  "z3_quality_gates": [
+    {
+      "tag": "v0.10.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 66,
+      "min_refactoring_effort": 66,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 22,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 22
+      }
+    },
+    {
+      "tag": "v1.0.0",
+      "gate_passed": true,
+      "z3_check_status": "sat",
+      "current_risk_score": 16,
+      "min_refactoring_effort": 0,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 0,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 16
+      }
+    },
+    {
+      "tag": "v2.0.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 36,
+      "min_refactoring_effort": 15,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 5,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 26
+      }
+    },
+    {
+      "tag": "v2.10.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 54,
+      "min_refactoring_effort": 23,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 7,
+        "fix_bare_excepts": 1,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 28
+      }
+    },
+    {
+      "tag": "v2.20.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 68,
+      "min_refactoring_effort": 29,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 9,
+        "fix_bare_excepts": 1,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 38
+      }
+    },
+    {
+      "tag": "v2.25.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 70,
+      "min_refactoring_effort": 29,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 9,
+        "fix_bare_excepts": 1,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 40
+      }
+    },
+    {
+      "tag": "v2.28.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 58,
+      "min_refactoring_effort": 27,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 9,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 40
+      }
+    },
+    {
+      "tag": "v2.31.0",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 56,
+      "min_refactoring_effort": 24,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 8,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 40
+      }
+    },
+    {
+      "tag": "v2.32.3",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 56,
+      "min_refactoring_effort": 24,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 8,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 0,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 40
+      }
+    },
+    {
+      "tag": "v2.34.2",
+      "gate_passed": false,
+      "z3_check_status": "unsat",
+      "current_risk_score": 58,
+      "min_refactoring_effort": 27,
+      "optimal_refactoring_plan": {
+        "reduce_complexity_points": 8,
+        "fix_bare_excepts": 0,
+        "fix_mutable_defaults": 0,
+        "split_long_functions": 1,
+        "add_docstring_pct": 0,
+        "resulting_risk_score": 40
+      }
+    }
+  ],
+  "cst_refactor_demo": {
+    "tag": "v2.10.0",
+    "file": "requests/adapters.py",
+    "rewritten_bare_excepts": 1,
+    "original_lines": 483,
+    "refactored_lines": 483
+  },
+  "graphviz_artifacts": {
+    "commit_dag_dot": "docs\\figures\\commit_dag.dot",
+    "module_deps_dot": "docs\\figures\\module_deps.dot",
+    "internal_dep_edge_count": 60
+  },
+  "pysnooper_trace": {
+    "sha": "aa845aeab828",
+    "author": "dependabot[bot]",
+    "category": "Refactor",
+    "functions_traced": 1,
+    "max_complexity": 4,
+    "trace_log_path": "outputs\\pysnooper_trace.log",
+    "trace_lines": 87
+  }
+}

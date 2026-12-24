@@ -24,6 +24,9 @@ PYTHONPATH=src coverage run --source=pyrepo_evo -m pytest -v
 coverage report -m
 ```
 
-## 完整课程报告
+## 分析产物
 
-详见 [docs/开源软件基础课程大作业报告.md](docs/开源软件基础课程大作业报告.md)。
+运行完成后将在本地生成：
+- `outputs/analysis_results.json`：全量提交统计、跨版本 AST/LibCST 度量与 Z3 门禁求解结果
+- `outputs/pysnooper_trace.log`：PySnooper 动态执行追踪日志
+- `docs/figures/`：演化统计高清图表（PNG）与 Graphviz 依赖/拓扑图（DOT）
