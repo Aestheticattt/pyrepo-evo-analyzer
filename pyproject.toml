@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyrepo-evo-analyzer"
+version = "1.0.0"
+description = "Open-source Python repository evolution & static/dynamic analysis tool using Git plumbing, AST, LibCST, Z3, PySnooper, icontract, Graphviz, and Coverage."
+requires-python = ">=3.10"
+dependencies = [
+    "libcst>=1.4.0",
+    "z3-solver>=4.12.0",
+    "pysnooper>=1.2.0",
+    "icontract>=2.6.0",
+    "graphviz>=0.20.0",
+    "matplotlib>=3.8.0",
+    "numpy>=1.26.0",
+]
+
+[project.scripts]
+pyrepo-evo = "pyrepo_evo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
