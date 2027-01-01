@@ -83,6 +83,27 @@ def test_git_plumbing_miner_on_temp_repo(tmp_path: Path):
     assert len(miner.get_tag_date("v0.1.0")) == 10
 
 
+def test_list_python_files_preserves_unicode_and_spaces(tmp_path: Path):
+    def git(*args: str) -> None:
+        subprocess.run(["git", *args], cwd=tmp_path, check=True, capture_output=True)
+
+    git("init")
+    git("config", "core.quotePath", "true")
+    (tmp_path / "示例").mkdir()
+    source = "def add(a, b):\n    return a + b\n"
+    module = "示例/计算 工具.py"
+    (tmp_path / module).write_text(source, encoding="utf-8")
+    (tmp_path / "示例/说明.txt").write_text("notes", encoding="utf-8")
+    (tmp_path / " leading.py").write_text("", encoding="utf-8")
+    git("add", ".")
+    git("-c", "user.name=Alice", "-c", "user.email=alice@example.com", "commit", "-m", "Add modules")
+
+    miner = GitPlumbingMiner(tmp_path)
+    assert set(miner.list_python_files_at_ref("HEAD")) == {" leading.py", module}
+    assert miner.list_python_files_at_ref("HEAD", subdir="示例") == [module]
+    assert miner.read_file_at_ref("HEAD", module) == source
+
+
 def test_invalid_repo_path_raises(tmp_path: Path):
     with pytest.raises(ValueError):
         GitPlumbingMiner(tmp_path)

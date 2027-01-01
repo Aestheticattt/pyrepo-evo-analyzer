@@ -186,12 +186,12 @@ class GitPlumbingMiner:
         return commits
 
     def list_python_files_at_ref(self, ref: str, subdir: str = "") -> List[str]:
-        """List all `.py` file paths in a commit/tag tree via `git ls-tree -r --name-only`."""
-        args = ["ls-tree", "-r", "--name-only", ref]
+        """List Python paths without Git quoting non-ASCII names or trimming spaces."""
+        args = ["ls-tree", "-r", "-z", "--name-only", ref]
         if subdir:
-            args.append(subdir)
+            args.extend(["--", subdir])
         stdout = _run_git(self.repo_path, args)
-        return [p.strip() for p in stdout.splitlines() if p.strip().endswith(".py")]
+        return [path for path in stdout.split("\0") if path.endswith(".py")]
 
     def read_file_at_ref(self, ref: str, file_path: str) -> str:
         """Read file content at any historical Git ref without modifying working tree."""
