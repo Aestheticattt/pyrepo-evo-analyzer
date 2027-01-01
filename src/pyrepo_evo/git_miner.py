@@ -22,7 +22,7 @@ class CommitObject:
     parents: Tuple[str, ...]
     author_name: str
     author_email: str
-    author_timestamp: int
+    author_timestamp: int | None
     subject: str
     body: str
     category: str
@@ -32,8 +32,13 @@ class CommitObject:
         return len(self.parents) > 1
 
     @property
-    def dt_utc(self) -> datetime:
-        return datetime.fromtimestamp(self.author_timestamp, tz=timezone.utc)
+    def dt_utc(self) -> datetime | None:
+        if self.author_timestamp is None:
+            return None
+        try:
+            return datetime.fromtimestamp(self.author_timestamp, tz=timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            return None
 
 
 COMMIT_CATEGORY_RULES: List[Tuple[str, re.Pattern[str]]] = [
@@ -88,7 +93,8 @@ def _run_git(repo_path: Path, args: List[str]) -> str:
 
 @icontract.require(lambda raw_text: isinstance(raw_text, str) and len(raw_text.strip()) > 0)
 @icontract.require(lambda sha: isinstance(sha, str) and len(sha) >= 7)
-@icontract.ensure(lambda sha, result: result.sha == sha and result.author_timestamp >= 0)
+@icontract.ensure(lambda sha, result: result.sha == sha)
+@icontract.ensure(lambda result: result.author_timestamp is None or result.author_timestamp >= 0)
 def parse_cat_file_commit(sha: str, raw_text: str) -> CommitObject:
     """Parse raw output of `git cat-file -p <sha>` into a CommitObject."""
     header_part, _, msg_part = raw_text.partition("\n\n")
@@ -96,7 +102,7 @@ def parse_cat_file_commit(sha: str, raw_text: str) -> CommitObject:
     parents: List[str] = []
     author_name = "Unknown"
     author_email = ""
-    author_ts = 0
+    author_ts = None
 
     for line in header_part.splitlines():
         if line.startswith("tree "):
@@ -104,12 +110,14 @@ def parse_cat_file_commit(sha: str, raw_text: str) -> CommitObject:
         elif line.startswith("parent "):
             parents.append(line[7:].strip())
         elif line.startswith("author "):
-            # Format: author Name <email> 1600000000 +0800
-            m = re.match(r"^author\s+(.*?)\s+<([^>]*)>\s+(\d+)\s+[+-]\d{4}$", line)
+            # Unix seconds already identify the UTC instant. Historical Git
+            # objects can have nonstandard offsets such as +051800.
+            m = re.match(r"^author\s+(.*?)\s+<([^>]*)>(?:\s+([0-9]{1,20})(?=\s|$))?", line)
             if m:
                 author_name = m.group(1).strip()
                 author_email = m.group(2).strip().lower()
-                author_ts = int(m.group(3))
+                if m.group(3) is not None:
+                    author_ts = int(m.group(3))
 
     msg_lines = msg_part.strip().splitlines()
     subject = msg_lines[0].strip() if msg_lines else ""
@@ -219,17 +227,27 @@ def summarize_commit_history(commits: List[CommitObject]) -> Dict[str, object]:
     by_hour: Counter[int] = Counter()
     year_category: Dict[int, Counter[str]] = defaultdict(Counter)
     merge_count = 0
+    unknown_timestamp_count = 0
+    first_dt = last_dt = None
 
     for c in commits:
-        dt = c.dt_utc
-        by_year[dt.year] += 1
         by_category[c.category] += 1
         by_author[c.author_name] += 1
+        if c.is_merge:
+            merge_count += 1
+
+        dt = c.dt_utc
+        if dt is None:
+            unknown_timestamp_count += 1
+            continue
+        if first_dt is None or dt < first_dt:
+            first_dt = dt
+        if last_dt is None or dt > last_dt:
+            last_dt = dt
+        by_year[dt.year] += 1
         by_weekday[dt.weekday()] += 1
         by_hour[dt.hour] += 1
         year_category[dt.year][c.category] += 1
-        if c.is_merge:
-            merge_count += 1
 
     total = len(commits)
     top_authors = by_author.most_common(15)
@@ -244,17 +262,14 @@ def summarize_commit_history(commits: List[CommitObject]) -> Dict[str, object]:
         if acc >= total * 0.5:
             break
 
-    timestamps = [c.author_timestamp for c in commits if c.author_timestamp > 0]
-    first_date = datetime.fromtimestamp(min(timestamps), tz=timezone.utc).strftime("%Y-%m-%d")
-    last_date = datetime.fromtimestamp(max(timestamps), tz=timezone.utc).strftime("%Y-%m-%d")
-
     return {
         "total_commits": total,
+        "unknown_timestamp_count": unknown_timestamp_count,
         "unique_authors": len(by_author),
         "merge_commits": merge_count,
         "merge_ratio": round(merge_count / total, 4),
-        "first_commit_date": first_date,
-        "last_commit_date": last_date,
+        "first_commit_date": first_dt.date().isoformat() if first_dt else None,
+        "last_commit_date": last_dt.date().isoformat() if last_dt else None,
         "bus_factor_50": bus_factor_50,
         "top10_author_share": round(top10_commits / total, 4),
         "commits_by_year": dict(sorted(by_year.items())),

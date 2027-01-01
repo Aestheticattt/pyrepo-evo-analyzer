@@ -12,7 +12,8 @@
   },
   "history_summary": {
     "total_commits": 6739,
-    "unique_authors": 804,
+    "unknown_timestamp_count": 0,
+    "unique_authors": 803,
     "merge_commits": 1679,
     "merge_ratio": 0.2491,
     "first_commit_date": "2011-02-13",
@@ -20,8 +21,7 @@
     "bus_factor_50": 2,
     "top10_author_share": 0.732,
     "commits_by_year": {
-      "1970": 1,
-      "2011": 1287,
+      "2011": 1288,
       "2012": 1223,
       "2013": 777,
       "2014": 469,
@@ -50,14 +50,14 @@
     "commits_by_weekday": {
       "0": 1166,
       "1": 958,
-      "2": 1147,
-      "3": 971,
+      "2": 1148,
+      "3": 970,
       "4": 852,
       "5": 870,
       "6": 775
     },
     "commits_by_hour_utc": {
-      "0": 244,
+      "0": 243,
       "1": 252,
       "2": 308,
       "3": 238,
@@ -69,7 +69,7 @@
       "9": 218,
       "10": 223,
       "11": 156,
-      "12": 168,
+      "12": 169,
       "13": 240,
       "14": 364,
       "15": 420,
@@ -145,14 +145,11 @@
       }
     ],
     "year_category_matrix": {
-      "1970": {
-        "Docs": 1
-      },
       "2011": {
         "Refactor": 97,
         "Feature": 99,
         "Other": 636,
-        "Docs": 93,
+        "Docs": 94,
         "Test": 60,
         "Merge": 190,
         "BugFix": 112

@@ -49,6 +49,42 @@ def test_parse_cat_file_commit_valid_and_contract_violation():
         parse_cat_file_commit("abcdef1234567890", "   ")
 
 
+def test_nonstandard_timezone_preserves_author_and_utc_buckets():
+    # The author header of psf/requests 5e6ecdad ends in a six-digit offset.
+    raw = SAMPLE_RAW_COMMIT.replace("1609459200 +0000", "1313584730 +051800", 1)
+    commit = parse_cat_file_commit("5e6ecdad", raw)
+    assert commit.author_timestamp == 1313584730
+    assert commit.author_name == "Kenneth Reitz"
+    assert commit.author_email == "me@kennethreitz.org"
+    assert commit.dt_utc.isoformat() == "2011-08-17T12:38:50+00:00"
+
+    summary = summarize_commit_history([commit])
+    assert summary["commits_by_year"] == {2011: 1}
+    assert summary["year_category_matrix"] == {"2011": {"BugFix": 1}}
+    assert summary["commits_by_weekday"]["2"] == summary["commits_by_hour_utc"]["12"] == 1
+    assert summary["first_commit_date"] == summary["last_commit_date"] == "2011-08-17"
+
+
+@pytest.mark.parametrize("timestamp", ["invalid", "", "99999999999999999999"])
+def test_unusable_timestamp_is_distinct_from_unix_epoch(timestamp):
+    invalid = parse_cat_file_commit("abcdef1", SAMPLE_RAW_COMMIT.replace("1609459200", timestamp, 1))
+    epoch = parse_cat_file_commit("abcdef2", SAMPLE_RAW_COMMIT.replace("1609459200 +0000", "0 -0800", 1))
+
+    summary = summarize_commit_history([invalid, epoch])
+    assert summary["total_commits"] == 2
+    assert summary["unique_authors"] == 1
+    assert summary["commits_by_category"] == {"BugFix": 2}
+    assert summary["unknown_timestamp_count"] == 1
+    assert summary["commits_by_year"] == {1970: 1}
+    assert summary["first_commit_date"] == summary["last_commit_date"] == "1970-01-01"
+
+    undated = summarize_commit_history([invalid])
+    assert undated["first_commit_date"] is undated["last_commit_date"] is None
+    assert undated["commits_by_year"] == undated["year_category_matrix"] == {}
+    assert sum(undated["commits_by_weekday"].values()) == 0
+    assert sum(undated["commits_by_hour_utc"].values()) == 0
+
+
 def test_git_plumbing_miner_on_temp_repo(tmp_path: Path):
     repo = tmp_path / "demo_repo"
     repo.mkdir()
