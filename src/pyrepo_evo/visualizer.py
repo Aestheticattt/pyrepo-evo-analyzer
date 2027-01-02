@@ -80,7 +80,7 @@ def build_module_dependency_dot(
     return dot, edges
 
 
-def plot_commit_evolution(summary: Dict[str, object], out_path: Path) -> None:
+def plot_commit_evolution(summary: Dict[str, object], out_path: Path, repository: str = "psf/requests") -> None:
     """Plot annual commit activity & category composition across repository history."""
     by_year: Dict[int, int] = summary["commits_by_year"]  # type: ignore[assignment]
     by_cat: Dict[str, int] = summary["commits_by_category"]  # type: ignore[assignment]
@@ -96,7 +96,7 @@ def plot_commit_evolution(summary: Dict[str, object], out_path: Path) -> None:
     for idx, cnt in enumerate(counts):
         if cnt == max(counts) or idx in {0, len(counts) - 1}:
             ax1.text(idx, cnt + max(counts) * 0.025, str(cnt), ha="center", va="bottom", fontsize=8.5, fontweight="bold")
-    ax1.set_title(f"psf/requests 历年提交演化趋势（总提交 {summary['total_commits']} 次）", fontsize=11.5, fontweight="bold", pad=10)
+    ax1.set_title(f"{repository} 历年提交演化趋势（总提交 {summary['total_commits']} 次）", fontsize=11.5, fontweight="bold", pad=10)
     ax1.set_xlabel("年份", fontsize=10)
     ax1.set_ylabel("年度提交次数", fontsize=10)
     ax1.tick_params(axis="x", rotation=45, labelsize=8.5)
@@ -215,7 +215,7 @@ def plot_release_ast_cst_evolution(releases: List[Dict[str, object]], out_path: 
     ax2.set_xticks(x)
     ax2.set_xticklabels(tags, rotation=32, ha="right", fontsize=8.8)
     ax2.set_ylabel("比例 (%)", fontsize=10)
-    ax2.set_ylim(0, max(max(doc_pct), max(comm_pct)) * 1.32)
+    ax2.set_ylim(0, max(1, max(doc_pct), max(comm_pct)) * 1.32)
     ax2.set_title("代码可维护性指标与坏味道演化（AST + LibCST）", fontsize=11, fontweight="bold", pad=10)
     ax2.grid(True, linestyle="--", alpha=0.35)
 

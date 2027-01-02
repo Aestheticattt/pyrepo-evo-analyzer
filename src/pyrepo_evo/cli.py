@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
+import subprocess
+from pathlib import Path, PureWindowsPath
 from typing import Dict, List
 
 from pyrepo_evo.ast_analyzer import ModuleASTReport, aggregate_snapshot_ast, analyze_source_ast
@@ -36,8 +37,15 @@ DEFAULT_REQUESTS_TAGS = [
 ]
 
 
-def _pick_source_subdir(files: List[str]) -> List[str]:
+def _pick_source_subdir(files: List[str], source_root: str | None = None) -> List[str]:
     """Select core library Python source files (excluding tests/docs/vendor packages)."""
+    if source_root is not None:
+        root = PureWindowsPath(source_root)
+        if not source_root.strip() or root.anchor or ".." in root.parts:
+            raise ValueError("--source-root must be a repository-relative directory")
+        prefix = root.as_posix() + "/" if root.parts else ""
+        return [path for path in files if path.startswith(prefix)]
+
     selected: List[str] = []
     for p in files:
         norm = p.replace("\\", "/")
@@ -54,26 +62,35 @@ def run_full_analysis(
     figures_dir: Path,
     tags: List[str] | None = None,
     enable_trace: bool = True,
+    source_root: str | None = None,
 ) -> Dict[str, object]:
     """Execute complete repository evolution & static/dynamic analysis pipeline."""
     out_dir.mkdir(parents=True, exist_ok=True)
     figures_dir.mkdir(parents=True, exist_ok=True)
 
+    repository = repo_path.resolve().name
     miner = GitPlumbingMiner(repo_path)
+    head = subprocess.run(
+        ["git", "-C", str(repo_path), "rev-parse", "--verify", "--quiet", "HEAD^{commit}"],
+        capture_output=True, text=True,
+    )
+    if head.returncode:
+        raise ValueError("No commit at HEAD. Commit files before running analysis.")
+    head_sha = head.stdout.strip()
     all_shas = miner.list_all_commit_shas()
     commits = miner.mine_commits_batch(all_shas)
     history_summary = summarize_commit_history(commits)
 
     # Also verify single-object inspection via `git cat-file -p <head_sha>`
-    head_commit = miner.read_commit_via_cat_file(all_shas[0])
+    head_commit = miner.read_commit_via_cat_file(head_sha)
 
     # Determine release tags available in repository
-    available_tags = set(miner.list_tags_sorted())
+    all_sorted = miner.list_tags_sorted()
+    available_tags = set(all_sorted)
     target_tags = [t for t in (tags or DEFAULT_REQUESTS_TAGS) if t in available_tags]
     if not target_tags:
-        all_sorted = miner.list_tags_sorted()
         step = max(1, len(all_sorted) // 8)
-        target_tags = all_sorted[::step][-8:]
+        target_tags = all_sorted[::step][-8:] or ["HEAD"]
 
     release_reports: List[Dict[str, object]] = []
     latest_ast_reports: List[ModuleASTReport] = []
@@ -81,11 +98,15 @@ def run_full_analysis(
     cst_refactor_demo: Dict[str, object] = {}
 
     for tag in target_tags:
-        py_files = _pick_source_subdir(miner.list_python_files_at_ref(tag))
+        ref = tag if all_sorted else head_sha
+        py_files = _pick_source_subdir(miner.list_python_files_at_ref(ref), source_root)
+        if not py_files:
+            location = source_root or "requests/ or src/requests/"
+            raise ValueError(f"No Python files in {location} at {tag}. Check --source-root.")
         ast_list: List[ModuleASTReport] = []
         cst_list = []
         for fpath in py_files:
-            src = miner.read_file_at_ref(tag, fpath)
+            src = miner.read_file_at_ref(ref, fpath)
             ast_rep = analyze_source_ast(src, file_path=fpath)
             cst_rep = analyze_source_cst(src, file_path=fpath)
             ast_list.append(ast_rep)
@@ -105,7 +126,7 @@ def run_full_analysis(
         release_reports.append(
             {
                 "tag": tag,
-                "date": miner.get_tag_date(tag),
+                "date": miner.get_tag_date(ref),
                 "core_py_files": len(py_files),
                 "ast": ast_agg,
                 "cst": cst_agg,
@@ -131,11 +152,11 @@ def run_full_analysis(
     # Graphviz DOT artifacts
     dag_dot = build_commit_dag_dot(commits, limit=20)
     (figures_dir / "commit_dag.dot").write_text(dag_dot.source, encoding="utf-8")
-    dep_dot, dep_edges = build_module_dependency_dot(latest_ast_reports)
+    dep_dot, dep_edges = build_module_dependency_dot(latest_ast_reports, repository)
     (figures_dir / "module_deps.dot").write_text(dep_dot.source, encoding="utf-8")
 
     # Matplotlib high-res charts
-    plot_commit_evolution(history_summary, figures_dir / "fig1_commit_evolution.png")
+    plot_commit_evolution(history_summary, figures_dir / "fig1_commit_evolution.png", repository)
     plot_contributor_and_activity(history_summary, figures_dir / "fig2_contributors_rhythm.png")
     plot_release_ast_cst_evolution(release_reports, figures_dir / "fig3_ast_cst_evolution.png")
     plot_z3_quality_gate(z3_results, figures_dir / "fig4_z3_quality_gate.png")
@@ -144,7 +165,6 @@ def run_full_analysis(
     trace_info: Dict[str, object] = {}
     if enable_trace:
         raw_head = miner.repo_path
-        import subprocess
 
         raw_commit_txt = subprocess.run(
             ["git", "-C", str(raw_head), "cat-file", "-p", head_commit.sha],
@@ -169,7 +189,7 @@ def run_full_analysis(
         )
 
     full_report = {
-        "repository": str(repo_path.name),
+        "repository": repository,
         "head_commit_sample": {
             "sha": head_commit.sha,
             "tree": head_commit.tree,
@@ -202,17 +222,22 @@ def main() -> None:
     parser.add_argument("--out", default="outputs", help="Directory for JSON/log outputs")
     parser.add_argument("--figures", default="docs/figures", help="Directory for charts and DOT graphs")
     parser.add_argument("--no-trace", action="store_true", help="Disable PySnooper dynamic trace log")
+    parser.add_argument("--source-root", help="Python source directory relative to the repository root")
     args = parser.parse_args()
 
-    res = run_full_analysis(
-        repo_path=Path(args.repo),
-        out_dir=Path(args.out),
-        figures_dir=Path(args.figures),
-        enable_trace=not args.no_trace,
-    )
+    try:
+        res = run_full_analysis(
+            repo_path=Path(args.repo),
+            out_dir=Path(args.out),
+            figures_dir=Path(args.figures),
+            source_root=args.source_root,
+            enable_trace=not args.no_trace,
+        )
+    except ValueError as exc:
+        parser.error(str(exc))
     hs = res["history_summary"]
     print(f"Analyzed {res['repository']}: {hs['total_commits']} commits, {hs['unique_authors']} authors.")
-    print(f"Evaluated {len(res['release_evolution'])} historical releases with AST + LibCST + Z3.")
+    print(f"Evaluated {len(res['release_evolution'])} snapshots with AST + LibCST + Z3.")
 
 
 if __name__ == "__main__":

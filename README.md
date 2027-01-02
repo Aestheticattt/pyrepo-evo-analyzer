@@ -17,6 +17,19 @@ git clone https://github.com/psf/requests.git repos/requests
 PYTHONPATH=src python -m pyrepo_evo.cli --repo repos/requests --out outputs --figures docs/figures
 ```
 
+### 分析本项目或其他 Python 仓库
+
+安装依赖后，在项目根目录用 PowerShell 运行以下命令，结果会写入独立目录。
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m pyrepo_evo.cli --repo . --source-root src/pyrepo_evo --out outputs/self --figures docs/figures/self
+```
+
+`--source-root` 相对于目标仓库根目录，递归选择该目录中的所有已提交 Python 文件。传入 `.` 会包含测试和示例。省略该参数时沿用 Requests 的源码筛选规则。
+
+没有标签时，工具分析当前 HEAD 的一次快照，不包含未提交的修改。有标签时仍按原规则选取版本。若 HEAD 没有提交，或任一选中版本的源码目录下没有 Python 文件，工具会报错并停止分析。
+
 ## 运行自动化测试与覆盖率
 
 ```bash
